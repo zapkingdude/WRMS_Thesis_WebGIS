@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta name="viewport" content="initial-scale=1.0, user-scalable=no">
+    <meta charset="utf-8">
+    <title>Water Data System</title>
+	<style type="text/css">
+		@import url('./Resources/css/Styles.css');
+	</style>
+    <script src="https://maps.googleapis.com/maps/api/js?v=3.exp&key=AIzaSyAWIjwVe5IcNZhqQ8zKV7hP0OtbfNMWdbA&sensor=false"></script>
+    <script type="text/javascript">
+function initialize(value) {
+  var vellore = new google.maps.LatLng(12.933056,79.133056);
+  var mapOptions = {
+    zoom: 11,
+    center: vellore
+  }
+	var urlValue = value;
+  var map = new google.maps.Map(document.getElementById('map-canvas'), mapOptions);
+ if (value == 1)
+  {
+	 var ctaLayer = new google.maps.KmlLayer({
+		url: 'https://docs.google.com/file/d/0B2cIQdwJ7ncDMVBtMV9zR3BQSDA/edit?usp=drive_web'
+		//url: 'https://dl.dropboxusercontent.com/s/pnzpfryf49bsh7k/Vellore_SubdivisionsPopulation.kml?dl=1&token_hash=AAHvmsIy8yQ3CCAvWseXGKdBQhRD05vmEtZlVzvdHQ2aYA'
+		
+	  });
+	ctaLayer.setMap(map);
+
+	}
+	else if(value == 2)
+	{
+		 var ctaLayer = new google.maps.KmlLayer({
+			url: 'https://dl.dropboxusercontent.com/s/ah3k5poxtgbpoyz/PlacesName_kml.kml?dl=1&token_hash=AAHAWHuSYHUAjZUoRZdggPkQCStftTxlu3yq8R2hYbfwbA'
+		});
+		ctaLayer.setMap(map);
+	}
+	else if(value == 3)
+	{
+		 var ctaLayer = new google.maps.KmlLayer({
+			url: 'https://dl.dropboxusercontent.com/s/vlq7ky7p2j23et2/WaterSupply_Daily.kml?dl=1&token_hash=AAEBneFb9Vrk3VcXhGvss6h2yAifNl1voZDfYOgvaaiYWA'
+			 });
+		ctaLayer.setMap(map);	
+	}
+			
+	else if(value == 4)
+	{		
+		var ctaLayer = new google.maps.KmlLayer({
+			url: 'https://dl.dropboxusercontent.com/s/mhisf3isdyderz7/Vellore_SubdivisionsWaterLevel_1.kml?dl=1&token_hash=AAHhK_ZNYoxKvvLX3EThrnUponAFJ5c2E-QnB2h4V0O24g'
+			//url: '	https://dl.dropboxusercontent.com/s/otkq17k23wqzbv4/Vellore_SubdivisionsWaterLevel.kml?dl=1&token_hash=AAFWMCZT2gG3dma-1SHpgYK95karY3soXtddBIbfvJo6SQ'
+		 });
+		ctaLayer.setMap(map);	
+	}
+}
+
+google.maps.event.addDomListener(window, 'load', initialize);
+
+    </script>
+  </head>
+  <body>
+	<div id="wrap">
+		<div id="head">
+			<h1>Water Resource Monitoring System*<span class="proto">* Prototype</span></h1>
+		</div>
+		<div id="content">
+		<div id="left">
+			<ul id="leftLink">
+				<li><a href="#" onClick="initialize(this.id);" id="1">Census 2011 Population Data - Sub Division level</a></li>
+				<li><a href="#" onClick="initialize(this.id);" id="2">Census 2011 Population Data - Individual Areas</a></li>
+				<li><a href="#" onClick="initialize(this.id);" id="3">Daily Water Supply In Urban Areas</a></li>
+				<li><a href="#" onClick="initialize(this.id);" id="4">Avg. Ground Water Level - 2011</a></li>
+			</ul>
+			<img src="./Resources/images/lOGO TRANSLUCENT.png"></img>
+			<div id="Selection"></div>
+		</div>
+		<div id="right">
+			<div id="map-canvas"></div>
+		</div>
+		</div>
+		<div id="foot">
+			Created and maintained by Department Of Remote Sensing, Birla Institute Of Technology.
+		</div>
+	</div>
+  </body>
+</html>

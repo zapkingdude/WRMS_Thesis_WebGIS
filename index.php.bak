@@ -1,0 +1,248 @@
+<?php 
+session_start();
+?>
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="initial-scale=1.0, user-scalable=no" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+		
+		<title>WRMS</title>
+		<style type="text/css">
+				@import url('./Resources/css/chk.css');
+		</style>
+	<script type="text/javascript" src="./Resources/Js/jquery-1.10.1.min.js"></script>
+		<script type="text/javascript" src="./Resources/Js/modernizr.custom.71422.js"></script>
+		<script type='text/javascript' src='./Resources/Js/menu_jquery.js'></script>
+		<script type='text/javascript' src='./Resources/Js/Chart.js'></script>
+		<script type="text/javascript"
+			  src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAWIjwVe5IcNZhqQ8zKV7hP0OtbfNMWdbA&sensor=false">
+		</script>
+		<script type="text/javascript">
+
+		function initialize(value) {
+		  var vellore = new google.maps.LatLng(12.933056,79.133056);
+		  var mapOptions = {
+			zoom: 10,
+			center: vellore,
+			mapTypeId: google.maps.MapTypeId.TERRAIN,
+			mapTypeControl: true,
+			mapTypeControlOptions: {
+			  style: google.maps.MapTypeControlStyle.DROPDOWN_MENU,
+			  position: google.maps.ControlPosition.BOTTOM_CENTER
+			},
+			zoomControl: true,
+			zoomControlOptions: {
+			  style: google.maps.ZoomControlStyle.DEFAULT,
+			   position: google.maps.ControlPosition.RIGHT_CENTER
+			},
+			scaleControl: true,
+			scaleControlOptions: {
+			   position: google.maps.ControlPosition.RIGHT_TOP
+			},
+			streetViewControl: false,
+			panControl: true,
+			panControlOptions: {
+				position: google.maps.ControlPosition.TOP_RIGHT
+			}
+
+		  }
+			var urlValue = value;
+		  var map = new google.maps.Map(document.getElementById('map-canvas'), mapOptions);
+		  
+		 if (value == 1)
+		  {
+			 var ctaLayer = new google.maps.KmlLayer({
+				//url: 'https://docs.google.com/file/d/0B2cIQdwJ7ncDMVBtMV9zR3BQSDA/edit?usp=drive_web'
+				/*url: 'https://dl.dropboxusercontent.com/s/pnzpfryf49bsh7k/Vellore_SubdivisionsPopulation.kml?dl=1&token_hash=AAHvmsIy8yQ3CCAvWseXGKdBQhRD05vmEtZlVzvdHQ2aYA' */
+				url: 'https://www.dropbox.com/s/by3gbsilm9acg9l/Vellore_PopulationData.kml?dl=1',preserveViewport: false
+				
+			  });
+			ctaLayer.setMap(map);
+
+			}
+			else if(value == 2)
+			{
+				 var ctaLayer = new google.maps.KmlLayer({
+					url: 'https://dl.dropboxusercontent.com/s/ah3k5poxtgbpoyz/PlacesName_kml.kml?dl=1&token_hash=AAHAWHuSYHUAjZUoRZdggPkQCStftTxlu3yq8R2hYbfwbA',preserveViewport: false 
+				});
+				ctaLayer.setMap(map);
+			}
+			else if(value == "2_1")
+			{
+				 var ctaLayer = new google.maps.KmlLayer({
+					url: 'https://www.dropbox.com/s/sa1ezt8ouko3fb4/PopGrowth.kml?dl=1',preserveViewport: false 
+				});
+				ctaLayer.setMap(map);
+			}
+			else if(value == 3)
+			{
+				 var ctaLayer = new google.maps.KmlLayer({
+					url: 'https://dl.dropboxusercontent.com/s/vlq7ky7p2j23et2/WaterSupply_Daily.kml?dl=1&token_hash=AAEBneFb9Vrk3VcXhGvss6h2yAifNl1voZDfYOgvaaiYWA',preserveViewport: false 
+					 });
+				ctaLayer.setMap(map);	
+			}
+			else if(value == 4)
+			{		
+				var ctaLayer = new google.maps.KmlLayer({
+					url: 'https://dl.dropboxusercontent.com/s/mhisf3isdyderz7/Vellore_SubdivisionsWaterLevel_1.kml?dl=1&token_hash=AAHhK_ZNYoxKvvLX3EThrnUponAFJ5c2E-QnB2h4V0O24g',preserveViewport: false 
+				 });
+				ctaLayer.setMap(map);	
+			}
+			else if(value == 5)
+			{		
+				var ctaLayer = new google.maps.KmlLayer({
+					url: /*https://dl.dropboxusercontent.com/s/9cqhayfkpsyjxed/Vellore_PopWaterSupply.kml?dl=1&token_hash=AAFqvT0Ln7dKJV90wcIoVUis-PYIMMZeQh413Mc7sPN14A&expiry=1399630432'*/'https://www.dropbox.com/s/z07onjw6wv3cug8/Vellore_PopPipedWtrCoverage.kml?dl=1',preserveViewport: false 
+				 });
+				ctaLayer.setMap(map);	
+			}
+			else if(value == 6)
+			{		
+				var ctaLayer = new google.maps.KmlLayer({
+					url: 'https://dl.dropboxusercontent.com/s/51ojo7xs06he2ro/Vellore_PopWaterSupplyWithinPremises.kml?dl=1&token_hash=AAEKfw_l3s3AfbZZjpNJAZ6uelciX97zmxfLWQYDkNKUSQ&expiry=1399638297',preserveViewport: false 
+				 });
+				ctaLayer.setMap(map);	
+			}
+			else if(value == 7)
+			{		
+				var ctaLayer = new google.maps.KmlLayer({
+					url: 'https://dl.dropboxusercontent.com/s/cklehwm92dt0td9/Vellore_PopWaterSupplyNearPremises.kml?dl=1&token_hash=AAEz7vNWKbXr50cmwVQqpjUSkrgUnkMs9x3FIOqtF8jsNw&expiry=1399637708',preserveViewport: false 
+				 });
+				ctaLayer.setMap(map);	
+			}
+			else if(value == 8)
+			{		
+				var ctaLayer = new google.maps.KmlLayer({
+					url: 'https://dl.dropboxusercontent.com/s/z2yhclr26lu4ocz/Vellore_PopWaterSupplyAwayPremises.kml?dl=1&token_hash=AAHVi6lMWuLALQntSvIDWmhW0O651nP6lLGhXBQ86unSNg&expiry=1399638359',preserveViewport: false 
+				 });
+				ctaLayer.setMap(map);	
+			}
+			
+		}
+
+		google.maps.event.addDomListener(window, 'load', initialize);
+		
+		function changeTitle(getName)
+		{
+			var divTitle = document.getElementById("RepTitle");
+			alert(getName);
+			divTitle.innerHTML = getName;
+		}
+
+    </script>
+		<!--script type="text/javascript">
+		   function initialize() {
+				var mapOptions = {
+				  center: new google.maps.LatLng(12.933056,79.133056),
+				  zoom: 8
+			};
+			var map = new google.maps.Map(document.getElementById("map-canvas"),
+				mapOptions);
+		    }
+		  google.maps.event.addDomListener(window, 'load', initialize);
+		</script-->
+	</head>
+	<body>
+		<div id="wrap">
+			<div id="top">
+				<h1>Water Resource Monitoring System.</h1>
+				<div class="topLinks">
+					<ul>
+						<li><a href="#">About Us</a></li>
+						<li></li>
+						<li><a href="#">Contact Us</a></li>
+						<li></li>
+						<li class="afterLogin"><a href="#">Profile Settings</a></li>
+						<li class="afterLogin"></li>
+						<li><?php
+	if(isset($_SESSION['username']))
+	{
+		echo "Hello " . $_SESSION['username']."!"; 
+		echo '</li><li><a href="logout.php">Logout</a>';
+	}
+	else 
+	{
+		echo '<a href="login.php">Login</a>';
+	}
+?></li>
+					</ul>
+				</div>
+				<div class="userDets">
+					Welcome <span class="userName">XYZ!</span>
+				</div>
+			</div>
+			<div id="slide-menu">
+				<ul class="navigation">
+					<li id="close"><a href="#"><img src="./Resources/images/navi.png" alt="Close"></a></li>
+					<li>
+						<div id='cssmenu'>
+							<ul>
+								 <!--li class='active'><a href='index.html'><span>Home</span></a></li-->
+								 <li class='has-sub'><a href='#'><span>Census Population Data(2011)</span></a>
+										<ul>
+											 <li><a id="1" href="#" onclick="initialize(this.id); changeTitle(this.innerHTML);"><span>Census 2011 Population Data - Taluk level</span></a></li>
+											 <li><a id="2" href="#" onclick="initialize(this.id)"><span>Census 2011 Population Data - Individual Areas</span></a></li>
+											  <li class='last'><a id="2_1" href="#" onclick="initialize(this.id); changeTitle(this.innerHTML);"><span>Population Growth Rate (%) - 2001 to 2011</span></a></li>
+											 <!--li class='last'><a href='#'><span>Products</span></a></li-->
+										</ul>
+								 </li>
+								 <li class='has-sub'><a href='#'><span>Water Level and other Water Data</span></a>
+										<ul>
+											 <li><a id="3" href="#" onclick="initialize(this.id); changeTitle(this.innerHTML);"><span>Daily Water Supply In Urban Areas</span></a></li>
+											 <li><a id="4" href="#" onclick="initialize(this.id); changeTitle(this.innerHTML);"><span>Avg. Ground Water Level - 2011</span></a></li>
+											 <li><a id="5" href="#" onclick="initialize(this.id); changeTitle(this.innerHTML);"><span>Population With Water Supply Availability<br/>(All Sources)</span></a></li>
+											 <li><a id="6" href="#" onclick="initialize(this.id); changeTitle(this.innerHTML);"><span>Population With Water Supply Availability<br/>(Within Premises)</span></a></li>
+											 <li><a id="7" href="#" onclick="initialize(this.id); changeTitle(this.innerHTML);"><span>Population With Water Supply Availability<br/>(Near Premises)</span></a></li>
+											 <li class='last'><a id="8" href="#" onclick="initialize(this.id); changeTitle(this.innerHTML);"><span>Population With Water Supply Availability<br/>(Away Premises)</span></a></li>
+										</ul>
+								 </li>
+								 <!--li class='last'><a href='#'><span>Contact</span></a></li-->
+							</ul>
+						</div>
+
+					</li>
+				</ul>
+			</div>
+			<div id="middle">
+				<div id="push"> <a href="#" class="btn btn-success btn-lg">Menu</a> 
+				</div>
+				<div id="map-canvas"></div>
+				<div id="Reports">
+					<div id="RepTitle">Chart Title</div><br/>
+					<canvas id="canvas" height="500" width="600"></canvas>
+				</div>
+			</div>
+			
+		</div>
+		<div id="footer">
+			Created and maintained by Department Of Remote Sensing, Birla Institute Of Technology.
+            <br/><br/>
+			Valid CSS!
+			<p>
+			<a href="http://jigsaw.w3.org/css-validator/check/referer">
+				<img style="border:0;width:88px;height:31px"
+					src="http://jigsaw.w3.org/css-validator/images/vcss-blue"
+					alt="Valid CSS!" />
+			</a>
+			</p>
+		</div>	
+		<script>
+				$(document).ready(function () {
+				$('#push, #close').click(function () {
+						var $navigacia = $('body, #slide-menu'),
+								val = $navigacia.css('left') === '350px' ? '0px' : '350px';
+						var $navigacia1 = $('#push'),
+							val = val = $navigacia.css('left') === '350px' ? '0px' : '350px';
+						
+						$navigacia.animate({
+								left: val
+						}, 500)
+		
+				});
+		
+		});
+
+	   </script> 
+	</body>
+</html>
